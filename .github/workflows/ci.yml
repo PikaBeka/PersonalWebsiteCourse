@@ -15,6 +15,10 @@ jobs:
   backend-vulnerability-check:
     name: Backend vulnerability
     uses: ./.github/workflows/backend-vulnerability-check.yml
+  
+  backend-sast-check:
+    name: Backend SAST
+    uses: ./.github/workflows/backend-sast-check.yml
 
   frontend-lint-format-check:
     name: Frontend lint
@@ -23,7 +27,7 @@ jobs:
   
   backend-lint-format-check:
     name: Backend lint
-    needs: backend-vulnerability-check
+    needs: [backend-vulnerability-check, backend-sast-check]
     uses: ./.github/workflows/backend-lint-format-check.yml
 
   frontend-unit-tests:
@@ -42,6 +46,7 @@ jobs:
       [
         frontend-vulnerability-check,
         frontend-lint-format-check,
+        backend-sast-check,
         backend-vulnerability-check,
         backend-lint-format-check,
         frontend-unit-tests,
